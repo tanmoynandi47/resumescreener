@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyser | Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --accent-primary: #6366f1; /* Indigo */
+            --accent-secondary: #0ea5e9; /* Sky Blue */
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            /* Subtle background glow to match the main app */
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--text-main);
+        }
+
+        /* --- THE WRAPPER LINK --- */
+        .portal-link {
+            text-decoration: none;
+            perspective: 1000px; /* Adds depth for the hover effect */
+        }
+
+        /* --- THE TITLE CARD --- */
+        .title-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 80px 60px;
+            border-radius: 32px;
+            backdrop-filter: blur(20px);
+            text-align: center;
+            width: 450px;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Title Styling */
+        .title-card h1 {
+            margin: 0;
+            font-size: 3rem;
+            font-weight: 600;
+            letter-spacing: -0.04em;
+            background: linear-gradient(to bottom right, #ffffff 30%, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: transform 0.5s ease;
+        }
+
+        /* Subtext / Action hint */
+        .title-card p {
+            color: var(--text-dim);
+            margin-top: 20px;
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+            opacity: 0.8;
+            transition: all 0.5s ease;
+        }
+
+        /* --- HOVER STATE --- */
+        .title-card:hover {
+            /* Lift the card and change the border color */
+            transform: translateY(-12px) rotateX(2deg);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--accent-primary);
+            
+            /* 🔥 THE REQUESTED SHADOW EFFECT */
+            /* A deep, spreading indigo glow */
+            box-shadow: 0 40px 80px -15px rgba(99, 102, 241, 0.5);
+        }
+
+        .title-card:hover h1 {
+            transform: scale(1.02);
+        }
+
+        .title-card:hover p {
+            color: var(--accent-secondary);
+            opacity: 1;
+        }
+
+        /* Sublte animated border highlight */
+        .title-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 32px;
+            padding: 1.5px; 
+            background: linear-gradient(135deg, var(--accent-primary), transparent, var(--accent-secondary));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .title-card:hover::after {
+            opacity: 1;
+        }
+
+        /* Entrance Animation */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .portal-link {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="/upload/" class="portal-link">
+        <div class="title-card">
+            <h1>Resume Analyser</h1>
+            <p>Click to open the portal</p>
+        </div>
+    </a>
+
+</body>
+</html>
